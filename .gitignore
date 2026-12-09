@@ -1,0 +1,28 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.env
+!*.env.example
+
+# Runtime data and logs
+omniroute/data/
+data/
+*.log
+logs/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+.coverage
+htmlcov/
+
+# OS / editors
+.DS_Store
+*.swp
+.idea/
+.vscode/

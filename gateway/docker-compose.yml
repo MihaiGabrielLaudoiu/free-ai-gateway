@@ -1,0 +1,13 @@
+name: free-ai-gateway
+services:
+  free-ai-gateway:
+    build: .
+    container_name: free-ai-gateway
+    restart: unless-stopped
+    mem_limit: 256m
+    env_file: .env
+    ports:
+      - "${GATEWAY_BIND:-127.0.0.1}:${PORT:-8080}:${PORT:-8080}"
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: [no-new-privileges:true]

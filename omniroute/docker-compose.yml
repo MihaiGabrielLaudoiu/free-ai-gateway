@@ -1,0 +1,36 @@
+# OmniRoute companion stack (optional LLM router / free-tier combos).
+# Copy .env.example to .env (chmod 600) or run scripts/bootstrap.sh.
+services:
+  omniroute:
+    image: diegosouzapw/omniroute:3.8.51
+    container_name: omniroute
+    restart: unless-stopped
+    stop_grace_period: 40s
+    mem_limit: 1536m
+    memswap_limit: 1536m
+    environment:
+      OMNIROUTE_MEMORY_MB: "768"
+      REQUIRE_API_KEY: "true"
+      AUTH_COOKIE_SECURE: "${AUTH_COOKIE_SECURE:-false}"
+      INITIAL_PASSWORD: ${INITIAL_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+      API_KEY_SECRET: ${API_KEY_SECRET}
+      STORAGE_ENCRYPTION_KEY: ${STORAGE_ENCRYPTION_KEY}
+    ports:
+      - "${OMNIROUTE_BIND:-127.0.0.1}:${OMNIROUTE_PORT:-8081}:20128"
+    volumes:
+      - ./data:/app/data
+    networks:
+      - default
+      - agents_net
+    healthcheck:
+      test: ["CMD", "node", "healthcheck.mjs"]
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
+
+networks:
+  agents_net:
+    name: ${AGENTS_NETWORK:-agents_agents_net}
+    external: true
