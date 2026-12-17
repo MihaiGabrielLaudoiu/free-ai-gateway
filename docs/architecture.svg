@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" font-family="DejaVu Sans, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ea580c"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="720" fill="#f8fafc"/>
+
+  <text x="40" y="46" font-size="28" font-weight="700" fill="#0f172a">Free AI Gateway — Architecture</text>
+  <text x="40" y="72" font-size="15" fill="#475569">Self-hosted TTS, STT, OCR and search behind one authenticated HTTP API</text>
+
+  <!-- Clients -->
+  <rect x="40" y="120" width="180" height="150" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" filter="url(#shadow)"/>
+  <text x="130" y="160" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">Clients</text>
+  <text x="130" y="188" text-anchor="middle" font-size="13" fill="#475569">scripts · apps · bots</text>
+  <text x="130" y="212" text-anchor="middle" font-size="13" fill="#475569">HTTP + Bearer token</text>
+  <text x="130" y="244" text-anchor="middle" font-size="12" fill="#64748b">localhost / private net</text>
+
+  <!-- Gateway -->
+  <rect x="285" y="100" width="290" height="200" rx="16" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.5" filter="url(#shadow)"/>
+  <text x="430" y="136" text-anchor="middle" font-size="18" font-weight="700" fill="#1e3a8a">Free AI Gateway</text>
+  <text x="430" y="160" text-anchor="middle" font-size="13" fill="#334155">gateway/server.py · Python stdlib</text>
+  <text x="430" y="183" text-anchor="middle" font-size="13" fill="#334155">Stateless authenticated HTTP API</text>
+  <rect x="335" y="200" width="190" height="34" rx="8" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="430" y="222" text-anchor="middle" font-size="13" font-weight="600" fill="#1e40af">:${PORT:-8080}</text>
+  <text x="430" y="262" text-anchor="middle" font-size="12" fill="#475569">/health is unauthenticated</text>
+  <text x="430" y="282" text-anchor="middle" font-size="12" fill="#475569">Docker · read-only · non-root</text>
+
+  <!-- Arrow clients -> gateway -->
+  <line x1="224" y1="195" x2="279" y2="195" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="251" y="182" text-anchor="middle" font-size="11" fill="#475569">HTTP</text>
+
+  <!-- Providers panel -->
+  <rect x="860" y="105" width="300" height="190" rx="16" fill="#fff7ed" stroke="#fb923c" stroke-width="2" filter="url(#shadow)"/>
+  <text x="1010" y="140" text-anchor="middle" font-size="17" font-weight="700" fill="#9a3412">External providers</text>
+  <rect x="885" y="158" width="250" height="32" rx="7" fill="#ffedd5"/>
+  <text x="1010" y="179" text-anchor="middle" font-size="12.5" fill="#7c2d12">Google Gemini · TTS / OCR / Search</text>
+  <rect x="885" y="198" width="250" height="32" rx="7" fill="#ffedd5"/>
+  <text x="1010" y="219" text-anchor="middle" font-size="12.5" fill="#7c2d12">Groq Whisper · STT</text>
+  <rect x="885" y="238" width="250" height="32" rx="7" fill="#ffedd5"/>
+  <text x="1010" y="259" text-anchor="middle" font-size="12.5" fill="#7c2d12">Perplexity · optional Search</text>
+
+  <!-- Gateway -> providers -->
+  <line x1="580" y1="195" x2="854" y2="195" stroke="#ea580c" stroke-width="2.2" stroke-dasharray="6 5" marker-end="url(#arrow-orange)"/>
+  <text x="717" y="182" text-anchor="middle" font-size="12" fill="#9a3412">provider API keys from env</text>
+
+  <!-- Route boxes -->
+  <g>
+    <rect x="40" y="370" width="250" height="112" rx="12" fill="#ffffff" stroke="#0d9488" stroke-width="2" filter="url(#shadow)"/>
+    <text x="165" y="404" text-anchor="middle" font-size="16" font-weight="700" fill="#0f766e">POST /tts</text>
+    <text x="165" y="428" text-anchor="middle" font-size="12.5" fill="#475569">Text → speech</text>
+    <text x="165" y="448" text-anchor="middle" font-size="12" fill="#64748b">Gemini TTS chain</text>
+    <text x="165" y="466" text-anchor="middle" font-size="12" fill="#64748b">returns audio/wav</text>
+  </g>
+  <g>
+    <rect x="320" y="370" width="250" height="112" rx="12" fill="#ffffff" stroke="#0d9488" stroke-width="2" filter="url(#shadow)"/>
+    <text x="445" y="404" text-anchor="middle" font-size="16" font-weight="700" fill="#0f766e">POST /stt</text>
+    <text x="445" y="428" text-anchor="middle" font-size="12.5" fill="#475569">Audio → transcript</text>
+    <text x="445" y="448" text-anchor="middle" font-size="12" fill="#64748b">Groq Whisper</text>
+    <text x="445" y="466" text-anchor="middle" font-size="12" fill="#64748b">multipart or raw body</text>
+  </g>
+  <g>
+    <rect x="600" y="370" width="250" height="112" rx="12" fill="#ffffff" stroke="#0d9488" stroke-width="2" filter="url(#shadow)"/>
+    <text x="725" y="404" text-anchor="middle" font-size="16" font-weight="700" fill="#0f766e">POST /ocr</text>
+    <text x="725" y="428" text-anchor="middle" font-size="12.5" fill="#475569">Image → text</text>
+    <text x="725" y="448" text-anchor="middle" font-size="12" fill="#64748b">tesseract · gemini · auto</text>
+    <text x="725" y="466" text-anchor="middle" font-size="12" fill="#64748b">confidence score</text>
+  </g>
+  <g>
+    <rect x="880" y="370" width="280" height="112" rx="12" fill="#ffffff" stroke="#0d9488" stroke-width="2" filter="url(#shadow)"/>
+    <text x="1020" y="404" text-anchor="middle" font-size="16" font-weight="700" fill="#0f766e">POST /search</text>
+    <text x="1020" y="428" text-anchor="middle" font-size="12.5" fill="#475569">Question → grounded answer</text>
+    <text x="1020" y="448" text-anchor="middle" font-size="12" fill="#64748b">Gemini grounding or Perplexity</text>
+    <text x="1020" y="466" text-anchor="middle" font-size="12" fill="#64748b">answer + sources</text>
+  </g>
+
+  <!-- Gateway to route arrows -->
+  <path d="M 360 300 C 300 335, 200 340, 165 364" fill="none" stroke="#0d9488" stroke-width="2.2" marker-end="url(#arrow-accent)"/>
+  <path d="M 410 300 C 415 330, 440 340, 445 364" fill="none" stroke="#0d9488" stroke-width="2.2" marker-end="url(#arrow-accent)"/>
+  <path d="M 460 300 C 520 330, 680 335, 725 364" fill="none" stroke="#0d9488" stroke-width="2.2" marker-end="url(#arrow-accent)"/>
+  <path d="M 510 300 C 620 330, 920 330, 1020 364" fill="none" stroke="#0d9488" stroke-width="2.2" marker-end="url(#arrow-accent)"/>
+  <text x="165" y="348" text-anchor="middle" font-size="11" fill="#0f766e">routes</text>
+
+  <!-- Tesseract under OCR -->
+  <rect x="585" y="540" width="280" height="76" rx="12" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.8"/>
+  <text x="725" y="570" text-anchor="middle" font-size="13.5" font-weight="700" fill="#334155">Tesseract OCR (local)</text>
+  <text x="725" y="592" text-anchor="middle" font-size="12" fill="#64748b">eng + spa · installed in container</text>
+  <line x1="725" y1="484" x2="725" y2="534" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="742" y="514" font-size="11" fill="#64748b">local fallback / default engine</text>
+
+  <!-- Optional OmniRoute -->
+  <rect x="880" y="520" width="280" height="130" rx="14" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="2" filter="url(#shadow)"/>
+  <text x="1020" y="552" text-anchor="middle" font-size="16" font-weight="700" fill="#5b21b6">OmniRoute (optional)</text>
+  <text x="1020" y="575" text-anchor="middle" font-size="12" fill="#4c1d95">OpenAI-compatible LLM router</text>
+  <text x="1020" y="595" text-anchor="middle" font-size="12" fill="#4c1d95">free-tier model combos</text>
+  <text x="1020" y="620" text-anchor="middle" font-size="12" fill="#6d28d9">:${OMNIROUTE_PORT:-8081}</text>
+  <text x="1020" y="638" text-anchor="middle" font-size="11.5" fill="#64748b">separate compose stack alongside gateway</text>
+
+  <!-- Deployment note -->
+  <rect x="40" y="540" width="460" height="100" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="64" y="570" font-size="13.5" font-weight="700" fill="#334155">Deployment &amp; security</text>
+  <text x="64" y="593" font-size="12" fill="#475569">Docker Compose · env vars only · .env ignored by git</text>
+  <text x="64" y="613" font-size="12" fill="#475569">Upstream keys scrubbed from error messages · timeouts enforced</text>
+  <text x="64" y="631" font-size="12" fill="#475569">Bind to localhost by default, front with TLS if exposed</text>
+
+  <!-- footer -->
+  <text x="40" y="690" font-size="12" fill="#64748b">All network bindings, ports and credentials are configured via environment variables; no production addresses are stored in this diagram.</text>
+</svg>
